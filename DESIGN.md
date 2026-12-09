@@ -20,6 +20,8 @@ typography:
   display:
     fontFamily: "Libre Franklin, ui-sans-system, system-ui, sans-serif"
     fontWeight: 700
+    fontSize: "1.75rem"
+    lineHeight: 1.15
     letterSpacing: "-0.01em"
   body:
     fontFamily: "Libre Franklin, ui-sans-system, system-ui, sans-serif"

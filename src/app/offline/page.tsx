@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 export default function OfflinePage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center gap-3 px-4 text-center">
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
-        <WifiOff className="h-7 w-7 text-muted-foreground" />
+      <span className="flex h-14 w-14 items-center justify-center rounded-lg border bg-pine-tint">
+        <WifiOff className="h-7 w-7 text-primary" />
       </span>
-      <h1 className="text-xl font-bold" data-testid="offline-heading">
+      <h1 className="font-display text-2xl font-bold tracking-tight" data-testid="offline-heading">
         You are offline
       </h1>
       <p className="text-sm text-muted-foreground">
@@ -21,7 +21,7 @@ export default function OfflinePage() {
       </p>
       <Link
         href="/groups"
-        className="mt-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+        className="mt-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
       >
         Back to KarmaQ
       </Link>

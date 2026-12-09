@@ -68,20 +68,21 @@ export default async function MyGroupsPage({
       </Card>
 
       {memberships.length === 0 ? (
-        <Card data-testid="empty-groups">
-          <CardContent className="p-8 text-center">
-            <p className="font-medium">You are not in any group yet</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Create a cohort group or join one with an invite code from your admin.
-            </p>
-          </CardContent>
-        </Card>
+        <div className="rounded-lg border bg-card p-8 text-center" data-testid="empty-groups">
+          <p className="font-medium">You are not in any group yet</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Create a cohort group or join one with an invite code from your admin.
+          </p>
+        </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="divide-y overflow-hidden rounded-lg border bg-card">
           {memberships.map((m) => (
-            <Link key={m.id} href={`/groups/${m.groupId}`} data-testid="group-card">
-              <Card className="h-full transition-shadow hover:shadow-md">
-                <CardContent className="flex gap-4 p-5">
+            <Link
+              key={m.id}
+              href={`/groups/${m.groupId}`}
+              data-testid="group-card"
+              className="flex gap-4 px-4 py-3.5 transition-colors hover:bg-pine-tint/50 sm:px-5"
+            >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border bg-pine-tint text-2xl">
                     {m.group.icon}
                   </span>
@@ -107,8 +108,6 @@ export default async function MyGroupsPage({
                       {m.role === "admin" && <span>· Admin</span>}
                     </span>
                   </span>
-                </CardContent>
-              </Card>
             </Link>
           ))}
         </div>

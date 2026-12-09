@@ -40,7 +40,7 @@ function CommentItem({
   const indent = depth >= 1 && depth <= 3 ? 16 : 0;
   return (
     <div data-testid="comment-item" data-comment-id={comment.id} data-comment-text={comment.body} style={indent ? { marginLeft: indent } : undefined}>
-      <div className="rounded-lg border bg-muted/30 p-3">
+      <div className="border-b border-border py-2.5 last:border-b-0">
         <p className="whitespace-pre-wrap text-sm">{comment.body}</p>
         <p className="mt-1 text-xs text-muted-foreground">
           <Link
@@ -83,7 +83,7 @@ function CommentItem({
         </div>
       </div>
       {comment.replies.length > 0 && (
-        <div className="mt-2 flex flex-col gap-2 border-l-2 border-muted pl-1">
+        <div className="mt-1 flex flex-col border-l-2 border-pine/15 pl-3">
           {comment.replies.map((reply) => (
             <CommentItem
               key={reply.id}

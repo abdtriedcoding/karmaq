@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Globe, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { joinPublicGroupAction } from "@/lib/actions/groups";
 import { prisma } from "@/lib/prisma";
@@ -62,21 +61,18 @@ export default async function DiscoverGroupsPage({
       </div>
 
       {sorted.length === 0 ? (
-        <Card data-testid="discover-empty">
-          <CardContent className="p-8 text-center">
-            <p className="font-medium">No public groups found</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {query ? "Try different words — or create a public group yourself." : "Create a group and set it to public so others can find it."}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="rounded-lg border bg-card p-8 text-center" data-testid="discover-empty">
+          <p className="font-medium">No public groups found</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {query ? "Try different words — or create a public group yourself." : "Create a group and set it to public so others can find it."}
+          </p>
+        </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="divide-y overflow-hidden rounded-lg border bg-card">
           {sorted.map((g) => {
             const joined = g.memberships.length > 0;
             return (
-              <Card key={g.id} data-testid="public-group-card" data-group-id={g.id} className="h-full">
-                <CardContent className="flex h-full flex-col gap-3 p-5">
+              <div key={g.id} data-testid="public-group-card" data-group-id={g.id} className="flex flex-col gap-3 px-4 py-3.5 sm:px-5">
                   <div className="flex gap-4">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border bg-pine-tint text-2xl">
                       {g.icon}
@@ -106,8 +102,7 @@ export default async function DiscoverGroupsPage({
                       </form>
                     )}
                   </div>
-                </CardContent>
-              </Card>
+              </div>
             );
           })}
         </div>

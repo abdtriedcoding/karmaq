@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { updateReportStatusAction } from "@/lib/actions/admin";
 import { requireAdmin } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
@@ -50,19 +49,17 @@ export default async function ReportsPage({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h2 className="text-xl font-bold">Reports</h2>
+        <h2 className="font-display text-2xl font-bold tracking-tight">Reports</h2>
         <p className="text-sm text-muted-foreground">Content reported by group members.</p>
       </div>
 
       {visible.length === 0 ? (
-        <Card data-testid="reports-empty">
-          <CardContent className="p-8 text-center">
-            <p className="font-medium">No reports</p>
-            <p className="mt-1 text-sm text-muted-foreground">Reported questions and answers will appear here.</p>
-          </CardContent>
-        </Card>
+        <div className="rounded-lg border bg-card p-8 text-center" data-testid="reports-empty">
+          <p className="font-medium">No reports</p>
+          <p className="mt-1 text-sm text-muted-foreground">Reported questions and answers will appear here.</p>
+        </div>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="divide-y overflow-hidden rounded-lg border bg-card">
           {visible.map((r) => {
             const question = r.targetType === "question" ? questionMap.get(r.targetId) : undefined;
             const answer = r.targetType === "answer" ? answerMap.get(r.targetId) : undefined;
@@ -73,8 +70,7 @@ export default async function ReportsPage({
                 : null;
             const snippet = question?.title ?? (answer ? answer.body.slice(0, 120) : "Deleted content");
             return (
-              <Card key={r.id} data-testid="report-row">
-                <CardContent className="flex flex-col gap-2 p-4">
+              <div key={r.id} data-testid="report-row" className="flex flex-col gap-2 px-4 py-3.5 sm:px-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="secondary">{r.targetType}</Badge>
                     <Badge variant={STATUS_VARIANT[r.status] ?? "secondary"} data-testid="report-status">
@@ -105,8 +101,7 @@ export default async function ReportsPage({
                       </form>
                     </div>
                   )}
-                </CardContent>
-              </Card>
+              </div>
             );
           })}
         </div>

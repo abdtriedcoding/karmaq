@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
@@ -25,12 +26,12 @@ export default async function ProfilePage({
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="text-2xl font-bold">Your profile</h1>
+        <h1 className="font-display text-[28px] leading-tight font-bold tracking-tight">Your profile</h1>
         <p className="text-sm text-muted-foreground">{user.email}</p>
       </div>
 
       {saved === "1" && (
-        <p role="status" data-testid="profile-saved" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p role="status" data-testid="profile-saved" className="rounded-lg bg-pine-tint px-3 py-2 text-sm text-pine-deep">
           Profile saved.
         </p>
       )}
@@ -61,7 +62,7 @@ export default async function ProfilePage({
 
       <Card className="max-w-xl">
         <CardHeader>
-          <CardTitle>Your groups &amp; karma</CardTitle>
+          <CardTitle className="font-display text-lg tracking-tight">Your groups &amp; karma</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
           {memberships.length === 0 ? (
@@ -76,7 +77,10 @@ export default async function ProfilePage({
               >
                 <span className="text-xl">{m.group.icon}</span>
                 <span className="flex-1 font-medium">{m.group.name}</span>
-                <span className="text-sm text-muted-foreground">{Math.max(0, m.karma)} karma{m.role === "admin" ? " · Admin" : ""}</span>
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-gold tabular-nums">
+                  <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  {Math.max(0, m.karma)} karma in this cohort{m.role === "admin" ? " · Admin" : ""}
+                </span>
               </Link>
             ))
           )}

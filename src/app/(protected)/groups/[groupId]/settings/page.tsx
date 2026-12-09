@@ -21,12 +21,12 @@ export default async function GroupSettingsPage({
   return (
     <div className="flex max-w-2xl flex-col gap-5">
       <div>
-        <h2 className="text-xl font-bold">Group settings</h2>
+        <h2 className="font-display text-2xl font-bold tracking-tight">Group settings</h2>
         <p className="text-sm text-muted-foreground">Admin only. Changes apply to the whole cohort.</p>
       </div>
 
       {saved === "1" && (
-        <p role="status" data-testid="settings-saved" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p role="status" data-testid="settings-saved" className="rounded-lg bg-pine-tint px-3 py-2 text-sm text-pine-deep">
           Group settings saved.
         </p>
       )}
@@ -53,7 +53,7 @@ export default async function GroupSettingsPage({
                 name="icon"
                 defaultValue={group.icon}
                 data-testid="settings-group-icon"
-                className="h-10 rounded-lg border bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-10 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {ICONS.map((icon) => (
                   <option key={icon} value={icon}>{icon}</option>
@@ -72,7 +72,7 @@ export default async function GroupSettingsPage({
                 name="visibility"
                 defaultValue={group.visibility}
                 data-testid="settings-group-visibility"
-                className="h-10 rounded-lg border bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-10 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="private">Private — invite only</option>
                 <option value="public">Public — discoverable &amp; joinable by signed-in users</option>
@@ -96,7 +96,7 @@ export default async function GroupSettingsPage({
           <p className="text-sm text-muted-foreground">
             Share this code or link with cohort members. Regenerating invalidates the old code.
           </p>
-          <div className="rounded-lg bg-muted p-3 font-mono text-sm break-all" data-testid="invite-link">
+          <div className="rounded-md border bg-pine-tint/60 p-3 font-mono text-sm break-all" data-testid="invite-link">
             /groups/join/{group.inviteCode}
           </div>
           <p className="text-sm">

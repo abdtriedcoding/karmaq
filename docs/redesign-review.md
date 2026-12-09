@@ -148,6 +148,97 @@ Stacked group header with full-width Ask button; vote rail + status stamp stay s
 Display title, Open stamp, vote widget, AI panel — no horizontal overflow.
 
 
+## V2 features — new UI
+
+### Nested comments + AI summary
+
+`/groups/<id>/questions/<id>`
+
+![Nested comments + AI summary](review/v2-comments-ai.png)
+
+V2 threads in the new UI: comment rows with pine thread guides, generated AI summary panel (extractive fallback), and the pine Accepted-answer card — all on one thread.
+
+### DM inbox
+
+`/messages`
+
+![DM inbox](review/v2-dm-inbox.png)
+
+Conversations as ledger rows with unread badges; co-members listed under Start a chat.
+
+### DM thread
+
+`/messages/<userId>`
+
+![DM thread](review/v2-dm-thread.png)
+
+Pine bubbles for own messages, bordered white for theirs, read receipts. Live polling unchanged.
+
+### DM inbox (mobile)
+
+`/messages`
+
+![DM inbox (mobile)](review/v2-dm-inbox-mobile.png)
+
+375px: inbox rows stack cleanly, no overflow.
+
+### Notifications
+
+`/notifications`
+
+![Notifications](review/v2-notifications.png)
+
+Unread rows tinted pine with a New badge; answer/comment/upvote/message types link to context.
+
+### Discover public groups
+
+`/groups/discover`
+
+![Discover public groups](review/v2-discover.png)
+
+Public cohorts as ledger rows (screenshot with a temporarily-public seeded group).
+
+### Your profile
+
+`/profile`
+
+![Your profile](review/v2-profile.png)
+
+Details form plus per-cohort karma with gold stars.
+
+### Admin reports queue
+
+`/groups/<id>/reports`
+
+![Admin reports queue](review/v2-reports.png)
+
+Reported content as ledger rows with status stamps (open/resolved/dismissed).
+
+### Group settings (admin)
+
+`/groups/<id>/settings`
+
+![Group settings (admin)](review/v2-settings.png)
+
+Details, visibility, rules, and invite code/link management.
+
+### Billing & plan
+
+`/billing`
+
+![Billing & plan](review/v2-billing.png)
+
+Payments disabled while free: pine-tint notice, Free/Pro cards, no checkout controls.
+
+### Offline fallback (PWA)
+
+`/offline`
+
+![Offline fallback (PWA)](review/v2-offline.png)
+
+The installable-PWA offline page in the new palette.
+
+
 ---
 
 Seeded demo content shown throughout (Watson Cohort etc.) so nothing looks blank. No user counts, testimonials, ratings, pricing, or checkout appear anywhere — by design. Payments remain disabled/demo.

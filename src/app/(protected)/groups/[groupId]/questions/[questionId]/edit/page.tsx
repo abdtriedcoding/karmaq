@@ -29,7 +29,7 @@ export default async function EditQuestionPage({
   return (
     <Card className="mx-auto w-full max-w-2xl">
       <CardHeader>
-        <CardTitle className="text-xl">Edit question</CardTitle>
+        <CardTitle className="font-display text-2xl tracking-tight">Edit question</CardTitle>
       </CardHeader>
       <CardContent>
         <form action={updateQuestionAction.bind(null, questionId)} className="flex flex-col gap-4">

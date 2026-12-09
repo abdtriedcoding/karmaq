@@ -41,8 +41,8 @@ export default async function BillingPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <CreditCard className="h-6 w-6" /> Billing &amp; plan
+        <h1 className="flex items-center gap-2 font-display text-[28px] leading-tight font-bold tracking-tight">
+          <CreditCard className="h-6 w-6 text-primary" /> Billing &amp; plan
         </h1>
         <p className="text-sm text-muted-foreground">
           You are on the{" "}
@@ -56,17 +56,17 @@ export default async function BillingPage({
       </div>
 
       {params.subscribed && (
-        <p role="status" data-testid="billing-success" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p role="status" data-testid="billing-success" className="rounded-lg bg-pine-tint px-3 py-2 text-sm text-pine-deep">
           Welcome to Pro{params.demo === "1" ? " (demo checkout — no charge)" : ""}! Unlimited groups unlocked.
         </p>
       )}
       {params.checkout === "success" && (
-        <p role="status" data-testid="billing-checkout-success" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p role="status" data-testid="billing-checkout-success" className="rounded-lg bg-pine-tint px-3 py-2 text-sm text-pine-deep">
           Stripe checkout completed — your plan updates as soon as the webhook arrives (usually seconds).
         </p>
       )}
       {params.canceled && (
-        <p role="status" data-testid="billing-canceled" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p role="status" data-testid="billing-canceled" className="rounded-lg bg-gold-bg px-3 py-2 text-sm text-gold">
           Subscription canceled. Pro features continue until the end of the current period.
         </p>
       )}
@@ -79,17 +79,17 @@ export default async function BillingPage({
       {/* PAYMENTS DISABLED (2026-12-10): PAYMENTS_ENABLED=false in src/lib/plans.ts.
           The demo/Stripe banners below are kept for when payments are re-enabled. */}
       {!PAYMENTS_ENABLED ? (
-        <p role="note" data-testid="payments-disabled-notice" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p role="note" data-testid="payments-disabled-notice" className="rounded-lg bg-pine-tint px-3 py-2 text-sm text-pine-deep">
           KarmaQ is completely free right now — payments are turned off, so there is nothing to buy
           and no limits on how many groups you can create. (Maintainers: see <code>docs/PAYMENTS-DISABLED.md</code>.)
         </p>
       ) : !liveStripe ? (
-        <p role="note" data-testid="billing-mode" className="rounded-lg bg-violet-50 px-3 py-2 text-sm text-violet-800">
+        <p role="note" data-testid="billing-mode" className="rounded-lg bg-gold-bg px-3 py-2 text-sm text-gold">
           Demo mode: no payment processor is configured, so subscribing records a demo payment and unlocks Pro
           without charging. Set <code>STRIPE_SECRET_KEY</code> + <code>STRIPE_PRICE_ID_PRO</code> for real billing.
         </p>
       ) : (
-        <p role="note" data-testid="billing-mode" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p role="note" data-testid="billing-mode" className="rounded-lg bg-pine-tint px-3 py-2 text-sm text-pine-deep">
           Secure checkout via Stripe.
         </p>
       )}
@@ -102,10 +102,10 @@ export default async function BillingPage({
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
-            <p className="text-3xl font-bold">$0<span className="text-sm font-normal text-muted-foreground"> / forever</span></p>
+            <p className="font-display text-3xl font-bold tabular-nums">$0<span className="text-sm font-normal text-muted-foreground"> / forever</span></p>
             <ul className="flex flex-col gap-1.5 text-sm">
               {FREE_FEATURES.map((f) => (
-                <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />{f}</li>
+                <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{f}</li>
               ))}
             </ul>
             <p className="mt-auto text-xs text-muted-foreground">
@@ -123,10 +123,10 @@ export default async function BillingPage({
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
-            <p className="text-3xl font-bold">{PRO_PRICE_LABEL}<span className="text-sm font-normal text-muted-foreground"> / month</span></p>
+            <p className="font-display text-3xl font-bold tabular-nums">{PRO_PRICE_LABEL}<span className="text-sm font-normal text-muted-foreground"> / month</span></p>
             <ul className="flex flex-col gap-1.5 text-sm">
               {PRO_FEATURES.map((f) => (
-                <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />{f}</li>
+                <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{f}</li>
               ))}
             </ul>
             <div className="mt-auto flex flex-wrap gap-2 pt-2">
@@ -159,7 +159,7 @@ export default async function BillingPage({
 
       <Card>
         <CardHeader>
-          <CardTitle>Payment history</CardTitle>
+          <CardTitle className="font-display text-lg tracking-tight">Payment history</CardTitle>
         </CardHeader>
         <CardContent>
           {payments.length === 0 ? (

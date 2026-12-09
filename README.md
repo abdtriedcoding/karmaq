@@ -9,7 +9,7 @@ Built to the PRD at `C:\Users\abdullah\PRD-Cohort-Karma-QA.md` (feature checkmar
 
 **The Cohort Register** — the Dec 2026 full-app redesign (built with the [Impeccable](https://impeccable.style) skill; see `PRODUCT.md` for product truth and `DESIGN.md` for the visual system): pine-ink-on-paper ledger rows, Solved/Open stamps, tabular vote counts, and per-cohort karma across every screen.
 
-See **[docs/redesign-review.md](docs/redesign-review.md)** for all **17 screenshots** (desktop 1440px + mobile 375px), or open `docs/redesign-review.html` locally for the interactive gallery.
+See **[docs/redesign-review.md](docs/redesign-review.md)** for all **28 screenshots** (desktop 1440px + mobile 375px, including every V2 feature below), or open `docs/redesign-review.html` locally for the interactive gallery.
 
 | Landing | Cohort Q&A Feed |
 |---|---|
@@ -99,9 +99,19 @@ See **[docs/PRD-V2.md](docs/PRD-V2.md)** (scope), **[docs/V2-PROGRESS.md](docs/V
   unlimited for everyone. See **[docs/PAYMENTS-DISABLED.md](docs/PAYMENTS-DISABLED.md)**.
 - ✅ **Native apps → installable PWA** — manifest, generated icons, `/offline` fallback page, service worker (active in production builds), and iOS/Chromium install prompt (`09-v2-billing-pwa`)
 
-### v2 Screenshots
+### V2 Features in the New UI
 
-The v2 feature flows (nested comments, AI summary, public groups, DMs, PWA) are shown in the current redesign screenshots above — see **[docs/redesign-review.md](docs/redesign-review.md)**.
+Every V2 surface was restyled to the same ledger system — nested comment threads, AI summaries, DMs, notifications, public-group discovery, admin reports/settings, profile, billing (payments disabled), and the PWA offline page:
+
+| Nested Comments + AI Summary | DM Thread |
+|---|---|
+| ![Comments and AI summary](docs/review/v2-comments-ai.png) | ![DM thread](docs/review/v2-dm-thread.png) |
+
+| DM Inbox | Notifications |
+|---|---|
+| ![DM inbox](docs/review/v2-dm-inbox.png) | ![Notifications](docs/review/v2-notifications.png) |
+
+Discover, reports, settings, profile, billing, and offline shots are in the [full gallery](docs/redesign-review.md#v2-features--new-ui).
 
 Optional env keys (see `.env.example`): `AI_API_KEY`/`AI_MODEL`/`AI_BASE_URL` for LLM summaries;
 `STRIPE_SECRET_KEY`/`STRIPE_PRICE_ID_PRO`/`STRIPE_WEBHOOK_SECRET` for real payments.

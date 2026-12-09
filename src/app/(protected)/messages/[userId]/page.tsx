@@ -46,11 +46,11 @@ export default async function MessageThreadPage({
       </Link>
 
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pine-tint font-bold text-pine-deep">
           {other.name.slice(0, 1).toUpperCase()}
         </span>
         <div>
-          <h1 className="text-xl font-bold" data-testid="thread-with">{other.name}</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight" data-testid="thread-with">{other.name}</h1>
           {other.batchTag && <p className="text-xs text-muted-foreground">{other.batchTag}</p>}
         </div>
       </div>
@@ -66,7 +66,7 @@ export default async function MessageThreadPage({
               const mine = m.senderId === user.id;
               return (
                 <div key={m.id} data-testid="message-bubble" data-mine={mine ? "true" : "false"} className={cn("flex", mine ? "justify-end" : "justify-start")}>
-                  <div className={cn("max-w-[80%] rounded-2xl px-3.5 py-2 sm:max-w-[65%]", mine ? "rounded-br-sm bg-primary text-primary-foreground" : "rounded-bl-sm bg-muted")}>
+                  <div className={cn("max-w-[80%] rounded-lg px-3.5 py-2 sm:max-w-[65%]", mine ? "rounded-br-sm bg-primary text-primary-foreground" : "rounded-bl-sm border bg-card")}>
                     <p className="text-sm whitespace-pre-wrap">{m.body}</p>
                     <p className={cn("mt-0.5 text-right text-[11px]", mine ? "text-primary-foreground/70" : "text-muted-foreground")}>
                       {timeAgo(m.createdAt)}
