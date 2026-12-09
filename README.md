@@ -99,23 +99,9 @@ See **[docs/PRD-V2.md](docs/PRD-V2.md)** (scope), **[docs/V2-PROGRESS.md](docs/V
   unlimited for everyone. See **[docs/PAYMENTS-DISABLED.md](docs/PAYMENTS-DISABLED.md)**.
 - ✅ **Native apps → installable PWA** — manifest, generated icons, `/offline` fallback page, service worker (active in production builds), and iOS/Chromium install prompt (`09-v2-billing-pwa`)
 
-### v2 Verified Screenshots (`docs/screenshots-v2-review/`)
+### v2 Screenshots
 
-| Nested Comments | AI Summary (Offline Extractive) |
-|---|---|
-| ![Nested comments](docs/screenshots-v2-review/01-nested-comments.png) | ![AI summary](docs/screenshots-v2-review/05-ai-summary.png) |
-
-| Discover Public Groups | DM Inbox (Unread Badges) |
-|---|---|
-| ![Discover](docs/screenshots-v2-review/02-public-groups-discover.png) | ![DM inbox](docs/screenshots-v2-review/03-dm-inbox-unread.png) |
-
-| DM Thread (Live + Read Receipts) | Billing (Free / Payments Disabled) |
-|---|---|
-| ![DM thread](docs/screenshots-v2-review/04-dm-thread.png) | ![Billing disabled](docs/screenshots-v2-review/06-billing-disabled.png) |
-
-| PWA Install Hint (iOS) | PWA Offline Fallback |
-|---|---|
-| ![PWA install](docs/screenshots-v2-review/07-pwa-install-ios.png) | ![PWA offline](docs/screenshots-v2-review/08-pwa-offline-page.png) |
+The v2 feature flows (nested comments, AI summary, public groups, DMs, PWA) are shown in the current redesign screenshots above — see **[docs/redesign-review.md](docs/redesign-review.md)**.
 
 Optional env keys (see `.env.example`): `AI_API_KEY`/`AI_MODEL`/`AI_BASE_URL` for LLM summaries;
 `STRIPE_SECRET_KEY`/`STRIPE_PRICE_ID_PRO`/`STRIPE_WEBHOOK_SECRET` for real payments.
