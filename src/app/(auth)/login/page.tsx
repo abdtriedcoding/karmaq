@@ -50,12 +50,6 @@ export default function LoginPage() {
               </Link>
             </p>
           </form>
-          <div className="mt-4 rounded-lg bg-muted/70 p-3 text-xs text-muted-foreground">
-            <p className="font-medium text-foreground">Demo accounts (password: Password123!)</p>
-            <p className="mt-1">Member: member@karmaq.test</p>
-            <p>Helper: helper@karmaq.test</p>
-            <p>Admin: admin@karmaq.test</p>
-          </div>
         </CardContent>
       </Card>
     </main>

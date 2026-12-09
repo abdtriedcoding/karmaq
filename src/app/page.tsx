@@ -33,9 +33,8 @@ export default async function HomePage() {
           </Link>
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
-          Want to explore right away? Join demo cohort <strong className="text-foreground">WATSON26</strong> after
-          signing up, or log in with <span className="font-mono">member@karmaq.test</span> /{" "}
-          <span className="font-mono">Password123!</span>
+          Sign up with your email, then join a cohort with invite code{" "}
+          <strong className="text-foreground">WATSON26</strong> to explore right away.
         </p>
       </div>
 
