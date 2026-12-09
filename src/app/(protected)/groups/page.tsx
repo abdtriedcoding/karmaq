@@ -42,14 +42,20 @@ export default async function MyGroupsPage({
       )}
 
       <Card>
-        <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-end">
+        <CardContent className="flex flex-col gap-3 p-5">
           <form action={joinGroupAction} className="flex w-full flex-col gap-3 sm:flex-row sm:items-end">
             <div className="flex flex-1 flex-col gap-1.5">
               <label htmlFor="code" className="text-sm font-medium">Join with invite code</label>
-              <Input id="code" name="code" required placeholder="e.g. ABCD1234" data-testid="join-code-input" className="uppercase" />
+              <Input id="code" name="code" required placeholder="e.g. WATSON26" data-testid="join-code-input" className="uppercase" />
             </div>
             <Button type="submit" variant="secondary" data-testid="join-group-btn">Join group</Button>
           </form>
+          <p className="text-xs text-muted-foreground">
+            Explore public demo cohorts with invite codes{" "}
+            <strong className="text-foreground">WATSON26</strong>,{" "}
+            <strong className="text-foreground">DSAPREP26</strong>, or{" "}
+            <strong className="text-foreground">SYSDESIGN</strong>.
+          </p>
         </CardContent>
       </Card>
 

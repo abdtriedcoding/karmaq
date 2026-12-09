@@ -32,6 +32,11 @@ export default async function HomePage() {
             </Button>
           </Link>
         </div>
+        <p className="mt-4 text-xs text-muted-foreground">
+          Want to explore right away? Join demo cohort <strong className="text-foreground">WATSON26</strong> after
+          signing up, or log in with <span className="font-mono">member@karmaq.test</span> /{" "}
+          <span className="font-mono">Password123!</span>
+        </p>
       </div>
 
       <div className="grid w-full gap-4 sm:grid-cols-3">
