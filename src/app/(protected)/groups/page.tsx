@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Globe, Plus } from "lucide-react";
+import { Globe, Plus, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,7 +26,7 @@ export default async function MyGroupsPage({
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center gap-3">
         <div>
-          <h1 className="text-2xl font-bold">My Groups</h1>
+          <h1 className="font-display text-[28px] leading-tight font-bold tracking-tight">My Groups</h1>
           <p className="text-sm text-muted-foreground">Your private cohort Q&amp;A spaces.</p>
         </div>
         <div className="ml-auto flex gap-2">
@@ -82,7 +82,7 @@ export default async function MyGroupsPage({
             <Link key={m.id} href={`/groups/${m.groupId}`} data-testid="group-card">
               <Card className="h-full transition-shadow hover:shadow-md">
                 <CardContent className="flex gap-4 p-5">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-muted text-2xl">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border bg-pine-tint text-2xl">
                     {m.group.icon}
                   </span>
                   <span>
@@ -95,9 +95,16 @@ export default async function MyGroupsPage({
                         {m.group.description}
                       </span>
                     )}
-                    <span className="mt-2 block text-xs text-muted-foreground">
-                      {plural(m.group._count.memberships, "member")} · {plural(m.group._count.questions, "question")} ·{" "}
-                      {Math.max(0, m.karma)} karma{m.role === "admin" ? " · Admin" : ""}
+                    <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                      <span>{plural(m.group._count.memberships, "member")}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{plural(m.group._count.questions, "question")}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1 font-semibold text-gold">
+                        <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                        {Math.max(0, m.karma)} karma in this cohort
+                      </span>
+                      {m.role === "admin" && <span>· Admin</span>}
                     </span>
                   </span>
                 </CardContent>

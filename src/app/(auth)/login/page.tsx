@@ -24,7 +24,7 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-xl">Welcome back</CardTitle>
+          <CardTitle className="font-display text-2xl tracking-tight">Welcome back</CardTitle>
           <p className="text-sm text-muted-foreground">Log in to your cohort groups.</p>
         </CardHeader>
         <CardContent>

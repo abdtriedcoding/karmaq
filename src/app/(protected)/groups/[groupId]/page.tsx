@@ -74,7 +74,7 @@ export default async function GroupFeedPage({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1 border-b">
           {FILTERS.map((f) => (
             <Link
               key={f.key}
@@ -83,8 +83,8 @@ export default async function GroupFeedPage({
               aria-current={filter === f.key ? "page" : undefined}
               className={
                 filter === f.key
-                  ? "rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-                  : "rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-accent"
+                  ? "-mb-px border-b-2 border-primary px-3 py-2 text-sm font-semibold text-primary"
+                  : "-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
               }
             >
               {f.label}
@@ -109,19 +109,21 @@ export default async function GroupFeedPage({
       )}
 
       {pinned.length > 0 && (
-        <section data-testid="pinned-section" className="flex flex-col gap-3">
-          <h2 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
-            <Pin className="h-4 w-4" /> Pinned by admin
+        <section data-testid="pinned-section" className="flex flex-col gap-2">
+          <h2 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            <Pin className="h-4 w-4 text-primary" /> Pinned by admin
           </h2>
-          {pinned.map((qq) => (
-            <QuestionCard key={qq.id} groupId={groupId} question={qq} />
-          ))}
+          <div className="divide-y overflow-hidden rounded-lg border bg-card">
+            {pinned.map((qq) => (
+              <QuestionCard key={qq.id} groupId={groupId} question={qq} />
+            ))}
+          </div>
         </section>
       )}
 
-      <section className="flex flex-col gap-3" data-testid="feed-list">
+      <section data-testid="feed-list">
         {main.length === 0 ? (
-          <div className="rounded-xl border bg-card p-8 text-center" data-testid="feed-empty">
+          <div className="rounded-lg border bg-card p-8 text-center" data-testid="feed-empty">
             <p className="font-medium">
               {filter === "unanswered"
                 ? "Every question has an answer 🎉"
@@ -141,7 +143,11 @@ export default async function GroupFeedPage({
             </div>
           </div>
         ) : (
-          main.map((qq) => <QuestionCard key={qq.id} groupId={groupId} question={qq} />)
+          <div className="divide-y overflow-hidden rounded-lg border bg-card">
+            {main.map((qq) => (
+              <QuestionCard key={qq.id} groupId={groupId} question={qq} />
+            ))}
+          </div>
         )}
       </section>
     </div>

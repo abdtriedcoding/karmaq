@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KarmaQ Redesign — Screenshot Review</title>
+<style>
+  :root { --pine:#1c5b40; --pine-deep:#113a28; --paper:#f4f6f0; --gold:#8a5a00; --gold-bg:#faf0cf; --ink:#e8efe6; --muted:#9db3a4; --line:#2b3d33; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background:#0e1511; color:var(--ink); }
+  header { position:sticky; top:0; z-index:10; background:var(--pine-deep); border-bottom:1px solid #1e4632; padding:18px 24px; }
+  header h1 { margin:0; font-size:24px; letter-spacing:-.02em; }
+  header h1 .k { background:var(--paper); color:var(--pine-deep); border-radius:6px; padding:0 8px; margin-right:10px; font-weight:800; }
+  header p { margin:8px 0 0; color:var(--muted); font-size:14px; max-width:860px; line-height:1.5; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:3px 10px; font-size:12px; font-weight:600; }
+  .chip.solved { background:#e3eee1; color:#113a28; }
+  .chip.open { background:var(--gold-bg); color:var(--gold); }
+  .chip.ghost { border:1px solid var(--line); color:var(--muted); font-weight:500; }
+  main { max-width:1280px; margin:0 auto; padding:28px 20px 64px; }
+  h2 { font-size:20px; margin:36px 0 6px; letter-spacing:-.01em; }
+  h2:first-child { margin-top:0; }
+  .section-note { color:var(--muted); font-size:14px; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(520px,1fr)); gap:20px; }
+  .grid.mobiles { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+  @media (max-width:640px){ .grid{ grid-template-columns:1fr; } }
+  .card { margin:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#131c17; }
+  .thumb { background:var(--paper); cursor:zoom-in; }
+  .thumb img { display:block; width:100%; height:auto; }
+  figcaption { padding:12px 14px 14px; }
+  .cap-top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 12px; }
+  .name { font-weight:700; font-size:15px; }
+  code { font-size:12px; color:var(--muted); }
+  figcaption p { margin:6px 0 0; font-size:13.5px; line-height:1.5; color:#c3d2c7; }
+  .hint { color:var(--muted); font-size:13px; margin-top:28px; }
+  dialog { border:none; padding:0; background:transparent; max-width:96vw; }
+  dialog::backdrop { background:rgba(5,10,8,.88); }
+  dialog img { display:block; max-width:96vw; max-height:92vh; border-radius:8px; }
+  .closebar { text-align:right; margin-bottom:8px; }
+  .closebar button { background:var(--pine); color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="k">K</span>KarmaQ Redesign — Screenshot Review</h1>
+  <p>The new cohort-ledger design: pine ink on paper, ruled rows instead of SaaS cards, Solved/Open stamps at a glance, and karma scoped to each cohort. Screenshots from the local build at 1440px (desktop) and 375px (mobile). Click any screenshot to enlarge.</p>
+  <div class="legend">
+    <span class="chip solved">&#10003; Solved</span>
+    <span class="chip open"><span style="width:7px;height:7px;border-radius:50%;background:#8a5a00;display:inline-block"></span> Open doubt</span>
+    <span class="chip ghost">&#9733; karma in this cohort</span>
+    <span class="chip ghost">Invite-only cohorts</span>
+  </div>
+</header>
+<main>
+  <h2>Desktop — 1440px</h2>
+  <p class="section-note">All main routes, in the order a new user meets them: landing &rarr; auth &rarr; join &rarr; feed &rarr; thread &rarr; members &rarr; leaderboard.</p>
+  <div class="grid">
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-landing.png" alt="Landing page screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Landing page</span><code>/</code></div>
+          <p>Headline + real seeded-feed excerpt with vote counts and Solved/Open stamps. No fake proof.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-login.png" alt="Log in screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Log in</span><code>/login</code></div>
+          <p>Real-email login. Demo credentials removed.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-signup.png" alt="Sign up screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Sign up</span><code>/signup</code></div>
+          <p>Create your own account with email + password, then join a cohort by invite code.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-mygroups.png" alt="My Groups screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">My Groups</span><code>/groups</code></div>
+          <p>Your cohorts, join-by-invite-code, and per-cohort karma.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-discover.png" alt="Discover public groups screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Discover public groups</span><code>/groups/discover</code></div>
+          <p>Open cohorts anyone signed in can join.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-join.png" alt="Join a cohort (invite link) screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Join a cohort (invite link)</span><code>/groups/join/WATSON26</code></div>
+          <p>Invite-only context, member count, and group rules before joining.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-feed.png" alt="Cohort Q&A feed — anchor screen screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Cohort Q&A feed — anchor screen</span><code>/groups/<watson></code></div>
+          <p>Ledger rows: vote rail, title, meta, tags — and a Solved (pine) or Open (gold) stamp on every row. Filters as underline tabs.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-question2.png" alt="Question thread screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Question thread</span><code>/groups/<id>/questions/<id></code></div>
+          <p>Open-doubt stamp, tabular vote widget, AI summary panel in palette, answer box.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-ask.png" alt="Ask a doubt screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Ask a doubt</span><code>/groups/<id>/questions/new</code></div>
+          <p>Search-first guidance so solved doubts do not get re-asked.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-members.png" alt="Members screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Members</span><code>/groups/<id>/members</code></div>
+          <p>Per-cohort karma with gold stars, role badges (Admin / Top Helper / Senior).</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-member-profile.png" alt="Member profile (in cohort) screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Member profile (in cohort)</span><code>/groups/<id>/members/<userId></code></div>
+          <p>Karma, rank in this group, accepted answers — scoped to the cohort.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <div class="thumb"><img src="review/desktop-leaderboard.png" alt="Leaderboard — Top Helpers screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Leaderboard — Top Helpers</span><code>/groups/<id>/leaderboard</code></div>
+          <p>Rank numerals (no emoji medals), karma in this cohort, All time / This week.</p>
+        </figcaption>
+      </figure></div>
+  <h2>Mobile — 375px</h2>
+  <p class="section-note">Public pages plus the authenticated feed and thread.</p>
+  <div class="grid mobiles">
+      <figure class="card mobile">
+        <div class="thumb"><img src="review/mobile-landing.png" alt="Landing screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Landing</span><code>/</code></div>
+          <p>375px: headline, CTAs, feed excerpt, and mechanism rows stack cleanly.</p>
+        </figcaption>
+      </figure>
+      <figure class="card mobile">
+        <div class="thumb"><img src="review/mobile-login.png" alt="Log in screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Log in</span><code>/login</code></div>
+          <p>Single-column auth card.</p>
+        </figcaption>
+      </figure>
+      <figure class="card mobile">
+        <div class="thumb"><img src="review/mobile-signup.png" alt="Sign up screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Sign up</span><code>/signup</code></div>
+          <p>Name, email, password, optional batch tag.</p>
+        </figcaption>
+      </figure>
+      <figure class="card mobile">
+        <div class="thumb"><img src="review/mobile-feed-viewport.png" alt="Cohort feed screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Cohort feed</span><code>/groups/<watson></code></div>
+          <p>Stacked group header with full-width Ask button; vote rail + status stamp stay scannable.</p>
+        </figcaption>
+      </figure>
+      <figure class="card mobile">
+        <div class="thumb"><img src="review/mobile-question2.png" alt="Question thread screenshot" loading="lazy"></div>
+        <figcaption>
+          <div class="cap-top"><span class="name">Question thread</span><code>/groups/<id>/questions/<id></code></div>
+          <p>Display title, Open stamp, vote widget, AI panel — no horizontal overflow.</p>
+        </figcaption>
+      </figure></div>
+  <p class="hint">Seeded demo content shown throughout (Watson Cohort etc.) so nothing looks blank. No user counts, testimonials, ratings, pricing, or checkout appear anywhere — by design.</p>
+</main>
+<dialog id="lightbox"><div class="closebar"><button id="closeBtn" type="button">Close ✕</button></div><img id="lightImg" alt="Enlarged screenshot"></dialog>
+<script>
+  const dlg = document.getElementById('lightbox');
+  const img = document.getElementById('lightImg');
+  document.querySelectorAll('.thumb img').forEach((el) => {
+    el.addEventListener('click', () => { img.src = el.src; dlg.showModal(); });
+  });
+  document.getElementById('closeBtn').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>

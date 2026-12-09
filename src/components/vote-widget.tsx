@@ -40,7 +40,7 @@ function VoteSubmitButton({
       data-testid={testId}
       disabled={pending}
       className={cn(
-        "flex h-8 w-8 items-center justify-center rounded-lg border transition-colors disabled:opacity-50",
+        "flex h-8 w-8 items-center justify-center rounded-md border transition-colors disabled:opacity-50",
         active
           ? "border-primary bg-primary text-primary-foreground"
           : "bg-card hover:bg-accent",
@@ -80,7 +80,7 @@ export function VoteWidget({
       <VoteSubmitButton value="up" active={currentVote > 0} testId={`${testIdPrefix}-up`} label="Upvote">
         <ChevronUp className="h-4 w-4" />
       </VoteSubmitButton>
-      <span className="min-w-6 text-center text-sm font-medium" data-testid={`${testIdPrefix}-score`}>
+      <span className="min-w-7 text-center font-display text-base font-bold tabular-nums" data-testid={`${testIdPrefix}-score`}>
         {upCount - downCount}
       </span>
       <VoteSubmitButton value="down" active={currentVote < 0} testId={`${testIdPrefix}-down`} label="Downvote">

@@ -45,8 +45,8 @@ export default async function DiscoverGroupsPage({
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold">
-            <Globe className="h-6 w-6" /> Discover public groups
+          <h1 className="flex items-center gap-2 font-display text-[28px] leading-tight font-bold tracking-tight">
+            <Globe className="h-6 w-6 text-primary" /> Discover public groups
           </h1>
           <p className="text-sm text-muted-foreground">
             Open cohorts anyone signed in can join — no invite code needed. Content stays for members.
@@ -78,7 +78,7 @@ export default async function DiscoverGroupsPage({
               <Card key={g.id} data-testid="public-group-card" data-group-id={g.id} className="h-full">
                 <CardContent className="flex h-full flex-col gap-3 p-5">
                   <div className="flex gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-muted text-2xl">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border bg-pine-tint text-2xl">
                       {g.icon}
                     </span>
                     <span className="min-w-0 flex-1">

@@ -11,3 +11,11 @@ playwright-report/
 
 .vercel
 .env*
+
+# Impeccable installer copies for other coding tools (OpenCode copy in .opencode/ is committed)
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/

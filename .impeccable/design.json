@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "KarmaQ",
+  "northStar": "The Cohort Register",
+  "colors": {
+    "pine": "#1c5b40",
+    "pine-hover": "#174a34",
+    "pine-deep": "#113a28",
+    "pine-tint": "#e3eee1",
+    "paper": "#f4f6f0",
+    "ink": "#17251e",
+    "card": "#ffffff",
+    "muted": "#e7ece0",
+    "mutedForeground": "#4f6154",
+    "accent": "#e1e8d8",
+    "border": "#d3dcc8",
+    "input": "#aebfa1",
+    "gold": "#8a5a00",
+    "goldBg": "#faf0cf"
+  },
+  "typography": {
+    "display": "Libre Franklin 700, tight tracking, tabular-nums for counts",
+    "body": "Libre Franklin 400/500"
+  },
+  "elevation": "flat; hairline borders, no drop shadows; 2px pine focus rings",
+  "motion": "color transitions only (150ms class); no entrance choreography",
+  "breakpoints": { "mobile": "375px", "desktop": "1440px", "containerMax": "64rem (max-w-5xl)" },
+  "rules": [
+    "Solved = pine-tint/pine-deep stamped chip with check icon; Open = gold-bg/gold chip with dot. Show one on every question row and detail header.",
+    "Karma is always per-cohort: gold star + tabular numeral, captioned in this cohort. Never global.",
+    "Lists are bordered divide-y ledger containers; no card grids for feed/members/leaderboard.",
+    "Tabs are underline style (2px pine when active), never pills.",
+    "No gradients, glass, hard offset shadows, emoji-as-icons, or invented social proof (users, testimonials, ratings, pricing)."
+  ]
+}

@@ -139,7 +139,7 @@ export default async function QuestionDetailPage({
       </Link>
 
       {reported === "1" && (
-        <p role="status" data-testid="reported-banner" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p role="status" data-testid="reported-banner" className="rounded-lg bg-pine-tint px-3 py-2 text-sm text-pine-deep">
           Thanks — your report was sent to the group admins.
         </p>
       )}
@@ -147,10 +147,18 @@ export default async function QuestionDetailPage({
       <Card>
         <CardContent className="flex flex-col gap-3 p-5">
           <div className="flex flex-wrap items-center gap-2">
-            {solved && (
+            {solved ? (
               <Badge variant="success" data-testid="solved-badge">
                 <CheckCircle2 className="h-3 w-3" /> Solved
               </Badge>
+            ) : (
+              <span
+                data-testid="open-badge"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gold-bg px-2 py-0.5 text-[11px] font-semibold text-gold"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+                Open doubt
+              </span>
             )}
             {question.isPinned && (
               <Badge variant="warning" data-testid="pinned-badge">
@@ -163,7 +171,7 @@ export default async function QuestionDetailPage({
               </Link>
             ))}
           </div>
-          <h1 className="text-2xl font-bold" data-testid="question-title">{question.title}</h1>
+          <h1 className="font-display text-[28px] leading-tight font-bold tracking-tight" data-testid="question-title">{question.title}</h1>
           <p className="whitespace-pre-wrap text-[15px]">{question.body}</p>
           <p className="text-sm text-muted-foreground">
             Asked by{" "}
@@ -222,11 +230,11 @@ export default async function QuestionDetailPage({
         </CardContent>
       </Card>
 
-      <Card data-testid="ai-panel" className="border-violet-200 bg-violet-50/50">
+      <Card data-testid="ai-panel" className="border-primary/25 bg-pine-tint/40">
         <CardContent className="flex flex-col gap-3 p-5">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="flex items-center gap-1.5 font-semibold">
-              <Sparkles className="h-4 w-4 text-violet-600" /> AI summary
+              <Sparkles className="h-4 w-4 text-primary" /> AI summary
             </h2>
             {question.aiSummary && (
               <Badge variant="outline" data-testid="ai-summary-mode">
@@ -261,7 +269,7 @@ export default async function QuestionDetailPage({
           )}
 
           {missingSuggestedTags.length > 0 && existingTags.length < 3 && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-violet-200 pt-3" data-testid="ai-suggested-tags">
+            <div className="flex flex-wrap items-center gap-2 border-t border-primary/20 pt-3" data-testid="ai-suggested-tags">
               <span className="text-xs font-medium text-muted-foreground">Suggested tags:</span>
               {missingSuggestedTags.slice(0, 3 - existingTags.length).map((t) => (
                 <Badge key={t} variant="secondary">#{t}</Badge>
@@ -292,7 +300,7 @@ export default async function QuestionDetailPage({
               key={answer.id}
               data-testid="answer-item"
               data-answer-id={answer.id}
-              className={answer.isAccepted ? "border-emerald-300 ring-1 ring-emerald-200" : undefined}
+              className={answer.isAccepted ? "border-primary/50 bg-pine-tint/40 ring-1 ring-primary/25" : undefined}
             >
               <CardContent className="flex flex-col gap-3 p-5">
                 {answer.isAccepted && (

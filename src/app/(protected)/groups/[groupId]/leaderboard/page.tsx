@@ -1,11 +1,9 @@
 import Link from "next/link";
+import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { requireMembership } from "@/lib/guards";
 import { KARMA, voteKarmaEffect } from "@/lib/karma";
 import { prisma } from "@/lib/prisma";
-
-const MEDALS = ["🥇", "🥈", "🥉"];
 
 export default async function LeaderboardPage({
   params,
@@ -86,19 +84,19 @@ export default async function LeaderboardPage({
 
   const toggleClass = (active: boolean) =>
     active
-      ? "rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-      : "rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-accent";
+      ? "-mb-px border-b-2 border-primary px-3 py-2 text-sm font-semibold text-primary"
+      : "-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground";
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <div>
-          <h2 className="text-xl font-bold">Top Helpers</h2>
+          <h2 className="font-display text-2xl font-bold tracking-tight">Top Helpers</h2>
           <p className="text-sm text-muted-foreground">
-            {isWeek ? "Karma earned in the last 7 days" : "All-time karma in this group"}
+            {isWeek ? "Karma earned in this cohort in the last 7 days" : "All-time karma in this cohort"}
           </p>
         </div>
-        <div className="ml-auto flex gap-1">
+        <div className="ml-auto flex gap-1 border-b">
           <Link href={`/groups/${groupId}/leaderboard?range=all`} data-testid="leaderboard-all" className={toggleClass(!isWeek)}>
             All time
           </Link>
@@ -108,14 +106,19 @@ export default async function LeaderboardPage({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2" data-testid="leaderboard-list">
+      <div className="divide-y overflow-hidden rounded-lg border bg-card" data-testid="leaderboard-list">
         {rows.map((row, i) => (
-          <Card key={row.userId} data-testid="leaderboard-row">
-            <CardContent className="flex items-center gap-3 p-4">
-              <span className="w-8 text-center text-lg font-bold">
-                {MEDALS[i] ?? `#${i + 1}`}
+            <div key={row.userId} data-testid="leaderboard-row" className="flex items-center gap-3 px-4 py-3.5 sm:px-5">
+              <span
+                className={
+                  i === 0
+                    ? "w-8 shrink-0 text-center font-display text-xl font-extrabold text-gold tabular-nums"
+                    : "w-8 shrink-0 text-center font-display text-lg font-bold text-muted-foreground tabular-nums"
+                }
+              >
+                {i + 1}
               </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pine-tint font-bold text-pine-deep">
                 {row.name.slice(0, 1).toUpperCase()}
               </span>
               <Link
@@ -127,16 +130,18 @@ export default async function LeaderboardPage({
               </Link>
               {row.accepted > 0 && <Badge variant="secondary">{row.accepted} accepted</Badge>}
               <span className="text-right">
-                <span className="block text-lg leading-none font-bold" data-testid="leaderboard-score">{Math.max(0, row.score)}</span>
-                <span className="text-[11px] tracking-wide text-muted-foreground uppercase">
+                <span className="flex items-center gap-1 font-display text-lg leading-none font-bold text-gold tabular-nums" data-testid="leaderboard-score">
+                  <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                  {Math.max(0, row.score)}
+                </span>
+                <span className="mt-1 block text-[11px] tracking-wide text-muted-foreground uppercase">
                   {isWeek ? "pts this week" : "karma"}
                 </span>
               </span>
-            </CardContent>
-          </Card>
+            </div>
         ))}
         {rows.length === 0 && (
-          <p className="rounded-xl border bg-card p-8 text-center text-sm text-muted-foreground">
+          <p className="p-8 text-center text-sm text-muted-foreground">
             No members yet.
           </p>
         )}

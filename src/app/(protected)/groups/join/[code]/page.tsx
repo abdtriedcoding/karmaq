@@ -1,4 +1,6 @@
 import { redirect } from "next/navigation";
+import { Lock } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { joinGroupAction } from "@/lib/actions/groups";
@@ -37,17 +39,20 @@ export default async function JoinGroupPage({
   return (
     <Card className="mx-auto w-full max-w-md">
       <CardHeader>
-        <CardTitle className="flex items-center gap-3 text-xl">
-          <span className="text-3xl">{group.icon}</span> {group.name}
+        <CardTitle className="flex flex-wrap items-center gap-3 font-display text-2xl tracking-tight">
+          <span className="flex h-12 w-12 items-center justify-center rounded-lg border bg-pine-tint text-2xl">{group.icon}</span> {group.name}
         </CardTitle>
-        <p className="text-sm text-muted-foreground">
-          {plural(group._count.memberships, "member")} · You were invited to join this private cohort.
+        <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <Badge variant="secondary">
+            <Lock className="h-3 w-3" /> Invite-only
+          </Badge>
+          <span>{plural(group._count.memberships, "member")} · You were invited to join this private cohort.</span>
         </p>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {group.description && <p className="text-sm">{group.description}</p>}
         {group.rules && (
-          <div className="rounded-lg bg-muted p-3 text-sm">
+          <div className="rounded-md border bg-pine-tint/60 p-3 text-sm">
             <p className="mb-1 font-medium">Group rules</p>
             <p className="whitespace-pre-wrap text-muted-foreground">{group.rules}</p>
           </div>

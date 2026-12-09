@@ -7,28 +7,42 @@
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-lg: 0.625rem;
+  --color-pine: var(--pine);
+  --color-pine-deep: var(--pine-deep);
+  --color-pine-tint: var(--pine-tint);
+  --color-gold: var(--gold);
+  --color-gold-bg: var(--gold-bg);
+  --font-sans: var(--font-franklin), ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-franklin), ui-sans-system, system-ui, sans-serif;
+  --radius-lg: 0.5rem;
 }
 
 :root {
-  --background: oklch(0.99 0.002 247);
-  --foreground: oklch(0.21 0.006 285);
-  --card: oklch(1 0 0);
+  --background: #f4f6f0;
+  --foreground: #17251e;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
-  --primary: oklch(0.45 0.18 277);
-  --primary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.967 0.003 264);
-  --muted-foreground: oklch(0.55 0.016 285);
-  --accent: oklch(0.967 0.003 264);
-  --border: oklch(0.92 0.004 286);
-  --input: var(--border);
-  --ring: var(--primary);
+  --primary: #1c5b40;
+  --primary-hover: #174a34;
+  --primary-foreground: #f2f7f1;
+  --pine: #1c5b40;
+  --pine-deep: #113a28;
+  --pine-tint: #e3eee1;
+  --gold: #8a5a00;
+  --gold-bg: #faf0cf;
+  --muted: #e7ece0;
+  --muted-foreground: #4f6154;
+  --accent: #e1e8d8;
+  --border: #d3dcc8;
+  --input: #aebfa1;
+  --ring: #1c5b40;
 }
 
 @layer base {
@@ -38,6 +52,23 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 0;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b9c6ab;
+    border: 2px solid var(--background);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
   }
 }

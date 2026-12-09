@@ -14,7 +14,7 @@ export default async function NewGroupPage({
   return (
     <Card className="mx-auto w-full max-w-xl">
       <CardHeader>
-        <CardTitle className="text-xl">Create a cohort group</CardTitle>
+        <CardTitle className="font-display text-2xl tracking-tight">Create a cohort group</CardTitle>
         <p className="text-sm text-muted-foreground">
           You will become the admin. Share the invite code with your batch.
         </p>
@@ -41,7 +41,7 @@ export default async function NewGroupPage({
               id="icon"
               name="icon"
               data-testid="group-icon"
-              className="h-10 rounded-lg border bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-10 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {ICONS.map((icon) => (
                 <option key={icon} value={icon}>{icon}</option>
@@ -58,7 +58,7 @@ export default async function NewGroupPage({
               id="visibility"
               name="visibility"
               data-testid="group-visibility"
-              className="h-10 rounded-lg border bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-10 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="private">Private — invite only</option>
               <option value="public">Public — anyone signed in can discover &amp; join</option>

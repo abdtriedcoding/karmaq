@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { removeMemberAction } from "@/lib/actions/groups";
 import { requireMembership } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
@@ -47,14 +47,13 @@ export default async function MembersPage({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h2 className="text-xl font-bold">Members</h2>
+        <h2 className="font-display text-2xl font-bold tracking-tight">Members</h2>
         <p className="text-sm text-muted-foreground">{memberships.length} people in this cohort</p>
       </div>
-      <div className="flex flex-col gap-3" data-testid="member-list">
+      <div className="divide-y overflow-hidden rounded-lg border bg-card" data-testid="member-list">
         {sorted.map((m) => (
-          <Card key={m.id} data-testid="member-row">
-            <CardContent className="flex flex-wrap items-center gap-3 p-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
+            <div key={m.id} data-testid="member-row" className="flex flex-wrap items-center gap-3 px-4 py-3.5 sm:px-5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pine-tint font-bold text-pine-deep">
                 {m.user.name.slice(0, 1).toUpperCase()}
               </span>
               <div className="min-w-0 flex-1">
@@ -75,8 +74,11 @@ export default async function MembersPage({
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-lg leading-none font-bold" data-testid="member-karma">{Math.max(0, m.karma)}</p>
-                <p className="text-[11px] tracking-wide text-muted-foreground uppercase">karma</p>
+                <p className="flex items-center justify-end gap-1 font-display text-lg leading-none font-bold tabular-nums text-gold" data-testid="member-karma">
+                  <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                  {Math.max(0, m.karma)}
+                </p>
+                <p className="mt-1 text-[11px] tracking-wide text-muted-foreground uppercase">karma in this cohort</p>
               </div>
               {m.userId !== user.id && (
                 <Link href={`/messages/${m.userId}`}>
@@ -93,8 +95,7 @@ export default async function MembersPage({
                   </Button>
                 </form>
               )}
-            </CardContent>
-          </Card>
+            </div>
         ))}
       </div>
     </div>

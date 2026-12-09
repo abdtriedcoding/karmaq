@@ -21,6 +21,20 @@ See **[docs/SHOWCASE.md](docs/SHOWCASE.md)** for all **30 screenshots** covering
 |---|---|
 | ![Notifications](docs/screenshots/24-notifications-unread.png) | ![Admin Reports](docs/screenshots/28-admin-reports-queue.png) |
 
+### UI Redesign — The Cohort Register (Dec 2026)
+
+Full-app redesign (built with the [Impeccable](https://impeccable.style) skill — see `PRODUCT.md` for product truth and `DESIGN.md` for the visual system): pine-ink-on-paper ledger rows, Solved/Open stamps, tabular vote counts, and per-cohort karma across every screen.
+
+See **[docs/redesign-review.md](docs/redesign-review.md)** for all **17 new screenshots** (desktop 1440px + mobile 375px), or open `docs/redesign-review.html` locally for the interactive gallery.
+
+| Landing | Cohort Q&A Feed |
+|---|---|
+| ![Redesign Landing](docs/review/desktop-landing.png) | ![Redesign Feed](docs/review/desktop-feed.png) |
+
+| Question Thread | Top Helpers Leaderboard |
+|---|---|
+| ![Redesign Question](docs/review/desktop-question2.png) | ![Redesign Leaderboard](docs/review/desktop-leaderboard.png) |
+
 ## Stack
 
 - **Next.js 15** (App Router, TypeScript, Server Actions) · **React 19**

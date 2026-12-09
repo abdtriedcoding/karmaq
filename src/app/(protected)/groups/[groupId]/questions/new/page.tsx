@@ -16,9 +16,10 @@ export default async function AskQuestionPage({
   return (
     <Card className="mx-auto w-full max-w-2xl">
       <CardHeader>
-        <CardTitle className="text-xl">Ask a question</CardTitle>
+        <CardTitle className="font-display text-2xl tracking-tight">Ask a doubt</CardTitle>
         <p className="text-sm text-muted-foreground">
-          Give a clear title — it is what people will search for later.
+          Give a clear title — it is what people will search for later. Search the cohort feed first:
+          your doubt may already be Solved.
         </p>
       </CardHeader>
       <CardContent>

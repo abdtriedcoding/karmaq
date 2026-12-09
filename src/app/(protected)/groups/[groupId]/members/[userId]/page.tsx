@@ -69,12 +69,12 @@ export default async function MemberProfilePage({
     <div className="flex flex-col gap-5" data-testid="member-profile">
       <Card>
         <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary/10 text-2xl font-bold text-primary">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-pine-tint font-display text-2xl font-bold text-pine-deep">
             {membership.user.name.slice(0, 1).toUpperCase()}
           </span>
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold">{membership.user.name}</h1>
+              <h1 className="font-display text-[28px] leading-tight font-bold tracking-tight">{membership.user.name}</h1>
               {membership.role === "admin" && <Badge>Admin</Badge>}
               {rank <= 3 && membership.karma > 0 && <Badge variant="success">Top Helper</Badge>}
               {membership.role !== "admin" && (membership.karma >= 50 || acceptedCount >= 5) && (
@@ -100,7 +100,7 @@ export default async function MemberProfilePage({
         {stats.map((s) => (
           <Card key={s.label} data-testid="profile-stat">
             <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold">{s.value}</p>
+              <p className="font-display text-2xl font-bold tabular-nums">{s.value}</p>
               <p className="text-xs tracking-wide text-muted-foreground uppercase">{s.label}</p>
             </CardContent>
           </Card>

@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import { Libre_Franklin } from "next/font/google";
 import type { ReactNode } from "react";
 import { PwaRegister } from "@/components/pwa-register";
 import "./globals.css";
+
+const franklin = Libre_Franklin({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-franklin",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "KarmaQ — cohort Q&A with trust",
@@ -19,12 +27,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4b3cc9",
+  themeColor: "#1c5b40",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={franklin.variable}>
       <body className="min-h-screen antialiased">
         {children}
         <PwaRegister />

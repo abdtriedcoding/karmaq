@@ -24,7 +24,7 @@ export default function SignupPage() {
     <main className="flex min-h-screen items-center justify-center px-4 py-10">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-xl">Create your account</CardTitle>
+          <CardTitle className="font-display text-2xl tracking-tight">Create your account</CardTitle>
           <p className="text-sm text-muted-foreground">Join a group with an invite code after signup.</p>
         </CardHeader>
         <CardContent>

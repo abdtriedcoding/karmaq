@@ -16,6 +16,14 @@ const eslintConfig = [
       "playwright-report/**",
       "test-results/**",
       "next-env.d.ts",
+      // Vendored Impeccable skill/runtime files (installed by `npx impeccable install`)
+      ".opencode/**",
+      ".agent/**",
+      ".agents/**",
+      ".claude/**",
+      ".codex/**",
+      ".cursor/**",
+      ".gemini/**",
     ],
   },
 ];
