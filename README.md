@@ -33,8 +33,8 @@ See **[docs/SHOWCASE.md](docs/SHOWCASE.md)** for all **30 screenshots** covering
 
 ```powershell
 npm install
-Copy-Item .env.example .env   # then set a real AUTH_SECRET
-npm run db:push               # creates prisma/dev.db + generates Prisma client
+Copy-Item .env.example .env   # then set DATABASE_URL and a real AUTH_SECRET
+npm run db:push               # pushes Prisma schema to Postgres & generates client
 npm run dev                   # http://localhost:3000
 ```
 
@@ -56,8 +56,8 @@ Seed users (password `Password123!`): `admin@karmaq.test` (group admin), `member
 | `npm run build` / `npm run start` | Production build / serve |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
-| `npm run db:push` | Sync Prisma schema to SQLite DB |
-| `npm run test:e2e` | Playwright suite — boots its own server on :3100 against a freshly seeded `e2e.db` |
+| `npm run db:push` | Sync Prisma schema to PostgreSQL DB |
+| `npm run test:e2e` | Playwright suite — builds prod app & runs 38 tests on :3100 against Docker Postgres (`karmaq-e2e-pg`) |
 
 E2E first run needs browsers: `npx playwright install chromium`.
 Note on Windows: if a run is interrupted, an orphan dev server may hold port 3100 —
@@ -84,32 +84,36 @@ WhatsApp stays the chat app — KarmaQ is the searchable Q&A layer linked from i
 
 ## v2 — everything that was out of scope for v1
 
-See **[docs/PRD-V2.md](docs/PRD-V2.md)** (scope) and **[docs/V2-PROGRESS.md](docs/V2-PROGRESS.md)**
-(per-feature build/test evidence). All six deferred features shipped and verified with Playwright:
+See **[docs/PRD-V2.md](docs/PRD-V2.md)** (scope), **[docs/V2-PROGRESS.md](docs/V2-PROGRESS.md)**
+(per-feature build/test evidence), and **[docs/v2-proof.html](docs/v2-proof.html)**. All six v2 features shipped and are verified with **38 passing Playwright E2E tests** (28 v1 + 10 v2) and live on **[karmaq.vercel.app](https://karmaq.vercel.app)**:
 
-- ✅ **Nested threads** — comments on questions & answers with recursive replies (`07-v2-comments-ai`)
-- ✅ **Public groups** — visibility toggle, `/groups/discover`, join without an invite code (`08-v2-public-dm`)
-- ✅ **Chat/DMs** — `/messages` inbox + threads, unread counts, read receipts, start from members (`08-v2-public-dm`)
-- ✅ **AI** — persisted AI summary per question (offline extractive by default; LLM when `AI_API_KEY`
-  is set) + suggested tags (`07-v2-comments-ai`)
-- ⏸ **Payments — built, then disabled by owner decision (2026-12-10): the app is free.**
+- ✅ **Nested threads** — comments on questions & answers with recursive replies, auto-closing edit/reply forms, capped nesting indentation, edit/delete, and notifications (`07-v2-comments-ai`)
+- ✅ **Public groups** — visibility toggle (`private`/`public`), `/groups/discover` search, join without an invite code while keeping content members-only (`08-v2-public-dm`)
+- ✅ **Chat/DMs** — `/messages` inbox + live-polling threads (4s), unread badges, read receipts, start-from-member buttons, co-member enforcement (`08-v2-public-dm`)
+- ✅ **AI** — persisted AI summary per question (offline extractive by default; LLM when `AI_API_KEY` is set) + suggested tags (`07-v2-comments-ai`)
+- ⏸ **Payments — built, then disabled by owner decision (2026-12-10): the app is 100% free.**
   Free/Pro billing (`/billing`), group cap, Stripe Checkout + signature-verified webhook all
   remain in code behind `PAYMENTS_ENABLED=false` (`src/lib/plans.ts`). Everything is
   unlimited for everyone. See **[docs/PAYMENTS-DISABLED.md](docs/PAYMENTS-DISABLED.md)**.
-- ✅ **Native apps → installable PWA** — manifest, generated icons, offline page, service worker,
-  install prompt (`09-v2-billing-pwa`)
+- ✅ **Native apps → installable PWA** — manifest, generated icons, `/offline` fallback page, service worker (active in production builds), and iOS/Chromium install prompt (`09-v2-billing-pwa`)
 
-| Nested Comments | AI Summary |
-|---|---|
-| ![Nested comments](docs/screenshots-v2/01-nested-comments.png) | ![AI summary](docs/screenshots-v2/05-ai-summary.png) |
+### v2 Verified Screenshots (`docs/screenshots-v2-review/`)
 
-| Discover Public Groups | DM Thread |
+| Nested Comments | AI Summary (Offline Extractive) |
 |---|---|
-| ![Discover](docs/screenshots-v2/02-public-groups-discover.png) | ![DM thread](docs/screenshots-v2/04-dm-thread.png) |
+| ![Nested comments](docs/screenshots-v2-review/01-nested-comments.png) | ![AI summary](docs/screenshots-v2-review/05-ai-summary.png) |
 
-| Billing (Pro) | PWA Install Hint |
+| Discover Public Groups | DM Inbox (Unread Badges) |
 |---|---|
-| ![Billing](docs/screenshots-v2/06-billing-pro.png) | ![PWA install](docs/screenshots-v2/07-pwa-install-ios.png) |
+| ![Discover](docs/screenshots-v2-review/02-public-groups-discover.png) | ![DM inbox](docs/screenshots-v2-review/03-dm-inbox-unread.png) |
+
+| DM Thread (Live + Read Receipts) | Billing (Free / Payments Disabled) |
+|---|---|
+| ![DM thread](docs/screenshots-v2-review/04-dm-thread.png) | ![Billing disabled](docs/screenshots-v2-review/06-billing-disabled.png) |
+
+| PWA Install Hint (iOS) | PWA Offline Fallback |
+|---|---|
+| ![PWA install](docs/screenshots-v2-review/07-pwa-install-ios.png) | ![PWA offline](docs/screenshots-v2-review/08-pwa-offline-page.png) |
 
 Optional env keys (see `.env.example`): `AI_API_KEY`/`AI_MODEL`/`AI_BASE_URL` for LLM summaries;
 `STRIPE_SECRET_KEY`/`STRIPE_PRICE_ID_PRO`/`STRIPE_WEBHOOK_SECRET` for real payments.
