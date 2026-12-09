@@ -7,33 +7,21 @@ Built to the PRD at `C:\Users\abdullah\PRD-Cohort-Karma-QA.md` (feature checkmar
 
 ## Screenshots & Visual Walkthrough
 
-See **[docs/SHOWCASE.md](docs/SHOWCASE.md)** for all **30 screenshots** covering every flow (auth, invite links, feed filters, search, voting, accepted answers, leaderboard, profiles, notifications, admin moderation, and mobile views).
+**The Cohort Register** — the Dec 2026 full-app redesign (built with the [Impeccable](https://impeccable.style) skill; see `PRODUCT.md` for product truth and `DESIGN.md` for the visual system): pine-ink-on-paper ledger rows, Solved/Open stamps, tabular vote counts, and per-cohort karma across every screen.
 
-| Cohort Q&A Feed | Solved Question & Accepted Answer |
-|---|---|
-| ![Cohort Feed](docs/screenshots/08-group-feed-newest-pinned.png) | ![Solved Question](docs/screenshots/13-question-detail-solved.png) |
-
-| Top Helpers Leaderboard | Member Profile & Stats |
-|---|---|
-| ![Leaderboard](docs/screenshots/19-leaderboard-all-time.png) | ![Member Profile](docs/screenshots/22-member-group-profile.png) |
-
-| Notifications | Admin Moderation & Reports |
-|---|---|
-| ![Notifications](docs/screenshots/24-notifications-unread.png) | ![Admin Reports](docs/screenshots/28-admin-reports-queue.png) |
-
-### UI Redesign — The Cohort Register (Dec 2026)
-
-Full-app redesign (built with the [Impeccable](https://impeccable.style) skill — see `PRODUCT.md` for product truth and `DESIGN.md` for the visual system): pine-ink-on-paper ledger rows, Solved/Open stamps, tabular vote counts, and per-cohort karma across every screen.
-
-See **[docs/redesign-review.md](docs/redesign-review.md)** for all **17 new screenshots** (desktop 1440px + mobile 375px), or open `docs/redesign-review.html` locally for the interactive gallery.
+See **[docs/redesign-review.md](docs/redesign-review.md)** for all **17 screenshots** (desktop 1440px + mobile 375px), or open `docs/redesign-review.html` locally for the interactive gallery.
 
 | Landing | Cohort Q&A Feed |
 |---|---|
-| ![Redesign Landing](docs/review/desktop-landing.png) | ![Redesign Feed](docs/review/desktop-feed.png) |
+| ![Landing](docs/review/desktop-landing.png) | ![Cohort Q&A Feed](docs/review/desktop-feed.png) |
 
-| Question Thread | Top Helpers Leaderboard |
+| Question Thread (Open Doubt) | Top Helpers Leaderboard |
 |---|---|
-| ![Redesign Question](docs/review/desktop-question2.png) | ![Redesign Leaderboard](docs/review/desktop-leaderboard.png) |
+| ![Question Thread](docs/review/desktop-question2.png) | ![Leaderboard](docs/review/desktop-leaderboard.png) |
+
+| Members & Karma | Mobile Feed (375px) |
+|---|---|
+| ![Members](docs/review/desktop-members.png) | ![Mobile Feed](docs/review/mobile-feed-viewport.png) |
 
 ## Stack
 
