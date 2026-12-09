@@ -28,9 +28,11 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 360_000,
     env: {
-      DATABASE_URL: "file:./e2e.db",
+      DATABASE_URL: "postgresql://karmaq:karmaq@127.0.0.1:5433/karmaq_e2e",
+      DATABASE_URL_UNPOOLED: "postgresql://karmaq:karmaq@127.0.0.1:5433/karmaq_e2e",
       AUTH_SECRET: "dev-secret-change-in-production-karmaq",
       AUTH_URL: BASE_URL,
+      STRIPE_WEBHOOK_SECRET: "whsec_test_e2e",
     },
   },
 });

@@ -69,8 +69,12 @@ Ask → Answer → Up/downvote → Asker marks Accepted → Answerer earns Karma
 - Moderator role, close a question to new answers
 - "Top Helper / Senior" badges auto-awarded by accepted-answer count
 
-### Out of Scope for v1
+### Out of Scope for v1 — ✅ superseded by v2 (see `docs/PRD-V2.md`)
 Chat/DMs (WhatsApp keeps that job), public open groups, payments/subscriptions, mobile native apps, AI answers/summaries, stories/video, nested comment threads.
+
+**v2 (built & verified, 38 Playwright tests green):** nested comment threads, public groups + Discover,
+DMs, AI summaries (+suggested tags), Free/Pro payments (Stripe + demo mode), installable PWA in place
+of native binaries. Stories/video remain out of scope.
 
 ## 8. Karma Rules
 | Action | Karma |

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Flag, HelpCircle, Settings, Trophy, Users } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { leaveGroupAction } from "@/lib/actions/groups";
 import { requireMembership } from "@/lib/guards";
@@ -34,7 +35,12 @@ export default async function GroupLayout({
           {group.icon}
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold">{group.name}</h1>
+          <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold">
+            {group.name}
+            {group.visibility === "public" && (
+              <Badge variant="success" data-testid="group-visibility-badge">Public</Badge>
+            )}
+          </h1>
           {group.description && <p className="text-sm text-muted-foreground">{group.description}</p>}
           <p className="mt-1 text-xs text-muted-foreground">
             {plural(group._count.memberships, "member")} · {plural(group._count.questions, "question")}

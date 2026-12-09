@@ -15,6 +15,11 @@ model User {
   passwordHash String?
   image        String?
   batchTag     String?
+  plan             String    @default("free")
+  subscriptionStatus String  @default("none")
+  currentPeriodEnd DateTime?
+  stripeCustomerId String?
+  stripeSubscriptionId String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -25,6 +30,10 @@ model User {
   votes         Vote[]
   notifications Notification[] @relation("NotificationRecipient")
   reports       Report[]
+  comments      Comment[]
+  sentMessages  Message[]    @relation("MessageSender")
+  receivedMessages Message[] @relation("MessageReceiver")
+  payments      Payment[]
 }
 
 model Group {
@@ -34,6 +43,7 @@ model Group {
   icon        String   @default("💬")
   rules       String?
   inviteCode  String   @unique
+  visibility  String   @default("private")
   createdById String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -72,6 +82,8 @@ model Question {
   tags   QuestionTag[]
   answers Answer[]
   votes  Vote[]
+  comments Comment[]
+  aiSummary AiSummary?
 }
 
 model Tag {
@@ -103,6 +115,7 @@ model Answer {
   question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
   author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
   votes    Vote[]
+  comments Comment[]
 }
 
 model Vote {
@@ -135,6 +148,70 @@ model Notification {
   createdAt  DateTime @default(now())
 
   user User @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Comment {
+  id         String   @id @default(cuid())
+  questionId String?
+  answerId   String?
+  authorId   String
+  parentId   String?
+  body       String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  question Question? @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answer   Answer?   @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  author   User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent   Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentReplies")
+
+  @@index([questionId, createdAt])
+  @@index([answerId, createdAt])
+  @@index([parentId])
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  body       String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  sender   User @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("MessageReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@index([senderId, receiverId, createdAt])
+  @@index([receiverId, isRead])
+}
+
+model AiSummary {
+  id          String   @id @default(cuid())
+  questionId  String   @unique
+  content     String
+  mode        String
+  answerCount Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id            String   @id @default(cuid())
+  userId        String
+  plan          String
+  amountCents   Int
+  currency      String   @default("usd")
+  status        String
+  provider      String   @default("demo")
+  externalId    String?
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }
 
 model Report {

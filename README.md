@@ -82,4 +82,37 @@ WhatsApp stays the chat app — KarmaQ is the searchable Q&A layer linked from i
 - ✅ Feed search/filters, pin, reports, notifications — `05-feed-admin-notifications`
 - ✅ Member profiles & leaderboard — `06-profiles-leaderboard`
 
-Out of scope for v1: chat/DMs, public groups, payments, native apps, AI, nested threads.
+## v2 — everything that was out of scope for v1
+
+See **[docs/PRD-V2.md](docs/PRD-V2.md)** (scope) and **[docs/V2-PROGRESS.md](docs/V2-PROGRESS.md)**
+(per-feature build/test evidence). All six deferred features shipped and verified with Playwright:
+
+- ✅ **Nested threads** — comments on questions & answers with recursive replies (`07-v2-comments-ai`)
+- ✅ **Public groups** — visibility toggle, `/groups/discover`, join without an invite code (`08-v2-public-dm`)
+- ✅ **Chat/DMs** — `/messages` inbox + threads, unread counts, read receipts, start from members (`08-v2-public-dm`)
+- ✅ **AI** — persisted AI summary per question (offline extractive by default; LLM when `AI_API_KEY`
+  is set) + suggested tags (`07-v2-comments-ai`)
+- ⏸ **Payments — built, then disabled by owner decision (2026-12-10): the app is free.**
+  Free/Pro billing (`/billing`), group cap, Stripe Checkout + signature-verified webhook all
+  remain in code behind `PAYMENTS_ENABLED=false` (`src/lib/plans.ts`). Everything is
+  unlimited for everyone. See **[docs/PAYMENTS-DISABLED.md](docs/PAYMENTS-DISABLED.md)**.
+- ✅ **Native apps → installable PWA** — manifest, generated icons, offline page, service worker,
+  install prompt (`09-v2-billing-pwa`)
+
+| Nested Comments | AI Summary |
+|---|---|
+| ![Nested comments](docs/screenshots-v2/01-nested-comments.png) | ![AI summary](docs/screenshots-v2/05-ai-summary.png) |
+
+| Discover Public Groups | DM Thread |
+|---|---|
+| ![Discover](docs/screenshots-v2/02-public-groups-discover.png) | ![DM thread](docs/screenshots-v2/04-dm-thread.png) |
+
+| Billing (Pro) | PWA Install Hint |
+|---|---|
+| ![Billing](docs/screenshots-v2/06-billing-pro.png) | ![PWA install](docs/screenshots-v2/07-pwa-install-ios.png) |
+
+Optional env keys (see `.env.example`): `AI_API_KEY`/`AI_MODEL`/`AI_BASE_URL` for LLM summaries;
+`STRIPE_SECRET_KEY`/`STRIPE_PRICE_ID_PRO`/`STRIPE_WEBHOOK_SECRET` for real payments.
+E2E now runs against a disposable Docker Postgres (`karmaq-e2e-pg`, port 5433) started by
+`tests/web-server.mjs`. Deploying runs `prisma db push` via the Vercel build command, which
+adds the v2 tables/columns to the production database.

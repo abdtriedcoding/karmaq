@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MessageCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireMembership } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
@@ -12,7 +14,7 @@ export default async function MemberProfilePage({
   params: Promise<{ groupId: string; userId: string }>;
 }) {
   const { groupId, userId } = await params;
-  await requireMembership(groupId);
+  const { user: currentUser } = await requireMembership(groupId);
 
   const membership = await prisma.membership.findUnique({
     where: { userId_groupId: { userId, groupId } },
@@ -83,6 +85,13 @@ export default async function MemberProfilePage({
             <p className="mt-1 text-sm text-muted-foreground">
               Joined {timeAgo(membership.joinedAt)} · {Math.max(0, membership.karma)} karma in this group
             </p>
+            {currentUser.id !== userId && (
+              <Link href={`/messages/${userId}`} className="mt-2 inline-block">
+                <Button size="sm" variant="outline" data-testid="message-profile-btn">
+                  <MessageCircle className="h-4 w-4" /> Message
+                </Button>
+              </Link>
+            )}
           </div>
         </CardContent>
       </Card>

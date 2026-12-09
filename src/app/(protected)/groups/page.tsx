@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Globe, Plus } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -28,11 +29,18 @@ export default async function MyGroupsPage({
           <h1 className="text-2xl font-bold">My Groups</h1>
           <p className="text-sm text-muted-foreground">Your private cohort Q&amp;A spaces.</p>
         </div>
-        <Link href="/groups/new" className="ml-auto">
-          <Button data-testid="new-group-link">
-            <Plus className="h-4 w-4" /> Create group
-          </Button>
-        </Link>
+        <div className="ml-auto flex gap-2">
+          <Link href="/groups/discover">
+            <Button variant="outline" data-testid="discover-link">
+              <Globe className="h-4 w-4" /> Discover
+            </Button>
+          </Link>
+          <Link href="/groups/new">
+            <Button data-testid="new-group-link">
+              <Plus className="h-4 w-4" /> Create group
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {error === "invalid-code" && (
@@ -78,7 +86,10 @@ export default async function MyGroupsPage({
                     {m.group.icon}
                   </span>
                   <span>
-                    <span className="block font-semibold">{m.group.name}</span>
+                    <span className="flex flex-wrap items-center gap-2 font-semibold">
+                      {m.group.name}
+                      {m.group.visibility === "public" && <Badge variant="success">Public</Badge>}
+                    </span>
                     {m.group.description && (
                       <span className="mt-0.5 block line-clamp-2 text-sm text-muted-foreground">
                         {m.group.description}

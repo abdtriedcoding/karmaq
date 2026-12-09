@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Flag, Pin } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Flag, Pin, Sparkles } from "lucide-react";
+import { CommentSection, type CommentNode } from "@/components/comment-section";
 import { VoteWidget } from "@/components/vote-widget";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,8 @@ import {
   setAcceptedAction,
   updateAnswerAction,
 } from "@/lib/actions/answers";
+import { applySuggestedTagsAction, generateAiSummaryAction } from "@/lib/actions/ai";
+import { suggestTags } from "@/lib/ai";
 import { deleteQuestionAction, pinQuestionAction } from "@/lib/actions/questions";
 import { requireMembership } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
@@ -77,6 +80,7 @@ export default async function QuestionDetailPage({
       author: true,
       tags: { include: { tag: true } },
       votes: true,
+      aiSummary: true,
       answers: {
         include: { author: true, votes: true },
         orderBy: { createdAt: "asc" },
@@ -85,7 +89,42 @@ export default async function QuestionDetailPage({
   });
   if (!question) notFound();
 
+  const flatComments = await prisma.comment.findMany({
+    where: { OR: [{ questionId }, { answer: { questionId } }] },
+    include: { author: { select: { id: true, name: true } } },
+    orderBy: { createdAt: "asc" },
+  });
+  const nodeById = new Map<string, CommentNode>();
+  for (const c of flatComments) {
+    nodeById.set(c.id, {
+      id: c.id,
+      body: c.body,
+      authorId: c.authorId,
+      authorName: c.author.name,
+      createdAt: c.createdAt,
+      replies: [],
+    });
+  }
+  const questionComments: CommentNode[] = [];
+  const answerComments = new Map<string, CommentNode[]>();
+  for (const c of flatComments) {
+    const node = nodeById.get(c.id)!;
+    if (c.parentId && nodeById.has(c.parentId)) {
+      nodeById.get(c.parentId)!.replies.push(node);
+    } else if (c.answerId) {
+      const list = answerComments.get(c.answerId) ?? [];
+      list.push(node);
+      answerComments.set(c.answerId, list);
+    } else {
+      questionComments.push(node);
+    }
+  }
+
   const isAsker = question.authorId === user.id;
+  const existingTags = question.tags.map((t) => t.tag.name);
+  const missingSuggestedTags = suggestTags(`${question.title} ${question.body}`, 6).filter(
+    (t) => !existingTags.includes(t),
+  );
   const solved = question.answers.some((a) => a.isAccepted);
   const qTally = tally(question.votes);
   const qCurrentVote = question.votes.find((v) => v.userId === user.id)?.value ?? 0;
@@ -168,6 +207,74 @@ export default async function QuestionDetailPage({
               <ReportForm targetType="question" targetId={question.id} questionId={question.id} />
             </span>
           </div>
+
+          <div className="border-t pt-3">
+            <CommentSection
+              title="Comments"
+              comments={questionComments}
+              groupId={groupId}
+              questionId={question.id}
+              currentUserId={user.id}
+              isAdmin={isAdmin}
+              testIdPrefix="question"
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card data-testid="ai-panel" className="border-violet-200 bg-violet-50/50">
+        <CardContent className="flex flex-col gap-3 p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="flex items-center gap-1.5 font-semibold">
+              <Sparkles className="h-4 w-4 text-violet-600" /> AI summary
+            </h2>
+            {question.aiSummary && (
+              <Badge variant="outline" data-testid="ai-summary-mode">
+                {question.aiSummary.mode.startsWith("llm:")
+                  ? `LLM · ${question.aiSummary.mode.slice(4)}`
+                  : "Extractive · offline"}
+                {" · "}
+                {question.aiSummary.answerCount} {question.aiSummary.answerCount === 1 ? "answer" : "answers"}
+              </Badge>
+            )}
+            <form action={generateAiSummaryAction.bind(null, question.id)} className="ml-auto">
+              <Button type="submit" size="sm" variant={question.aiSummary ? "outline" : "default"} data-testid={question.aiSummary ? "ai-regenerate-btn" : "ai-generate-btn"}>
+                <Sparkles className="h-4 w-4" /> {question.aiSummary ? "Regenerate" : "Generate AI summary"}
+              </Button>
+            </form>
+          </div>
+
+          {question.aiSummary ? (
+            <>
+              <p className="text-[15px] whitespace-pre-wrap" data-testid="ai-summary-content">
+                {question.aiSummary.content}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Draft generated {timeAgo(question.aiSummary.updatedAt)} — verify against the answers below.
+              </p>
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Get a TL;DR of this thread from {question.answers.length}{" "}
+              {question.answers.length === 1 ? "answer" : "answers"} in one click.
+            </p>
+          )}
+
+          {missingSuggestedTags.length > 0 && existingTags.length < 3 && (
+            <div className="flex flex-wrap items-center gap-2 border-t border-violet-200 pt-3" data-testid="ai-suggested-tags">
+              <span className="text-xs font-medium text-muted-foreground">Suggested tags:</span>
+              {missingSuggestedTags.slice(0, 3 - existingTags.length).map((t) => (
+                <Badge key={t} variant="secondary">#{t}</Badge>
+              ))}
+              {(isAsker || isAdmin) && (
+                <form action={applySuggestedTagsAction.bind(null, question.id)}>
+                  <Button type="submit" size="sm" variant="outline" data-testid="ai-apply-tags-btn">
+                    Apply suggested tags
+                  </Button>
+                </form>
+              )}
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -248,6 +355,18 @@ export default async function QuestionDetailPage({
                   <span className="ml-auto">
                     <ReportForm targetType="answer" targetId={answer.id} questionId={question.id} />
                   </span>
+                </div>
+                <div className="border-t pt-3">
+                  <CommentSection
+                    title="Comments"
+                    comments={answerComments.get(answer.id) ?? []}
+                    groupId={groupId}
+                    questionId={question.id}
+                    answerId={answer.id}
+                    currentUserId={user.id}
+                    isAdmin={isAdmin}
+                    testIdPrefix={`answer-${answer.id}`}
+                  />
                 </div>
               </CardContent>
             </Card>

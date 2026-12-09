@@ -66,6 +66,20 @@ export default async function GroupSettingsPage({
               <Textarea id="description" name="description" rows={3} defaultValue={group.description ?? ""} data-testid="settings-group-description" />
             </div>
             <div className="flex flex-col gap-1.5">
+              <Label htmlFor="visibility">Visibility</Label>
+              <select
+                id="visibility"
+                name="visibility"
+                defaultValue={group.visibility}
+                data-testid="settings-group-visibility"
+                className="h-10 rounded-lg border bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <option value="private">Private — invite only</option>
+                <option value="public">Public — discoverable &amp; joinable by signed-in users</option>
+              </select>
+              <p className="text-xs text-muted-foreground">Public groups show up on Discover. Their content always stays members-only.</p>
+            </div>
+            <div className="flex flex-col gap-1.5">
               <Label htmlFor="rules">Group rules</Label>
               <Textarea id="rules" name="rules" rows={4} defaultValue={group.rules ?? ""} data-testid="settings-group-rules" />
             </div>

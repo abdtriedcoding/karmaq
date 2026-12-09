@@ -1,16 +1,22 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Bell, LogOut, Users } from "lucide-react";
+import { Bell, CreditCard, Globe, LogOut, MessageCircle, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { signOutAction } from "@/lib/actions/auth";
+import { PAYMENTS_ENABLED } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 
 export default async function ProtectedLayout({ children }: { children: ReactNode }) {
   const user = await requireUser();
-  const unread = await prisma.notification.count({
-    where: { userId: user.id, isRead: false },
-  });
+  const [unread, dmUnread] = await Promise.all([
+    prisma.notification.count({
+      where: { userId: user.id, isRead: false },
+    }),
+    prisma.message.count({
+      where: { receiverId: user.id, isRead: false },
+    }),
+  ]);
 
   return (
     <div className="min-h-screen">
@@ -32,6 +38,39 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
                 <span className="hidden sm:inline">My </span>Groups
               </span>
             </Link>
+            <Link
+              href="/groups/discover"
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-accent sm:px-3"
+            >
+              <Globe className="h-4 w-4 shrink-0" />
+              <span className="hidden md:inline">Discover</span>
+            </Link>
+            <Link
+              href="/messages"
+              className="relative flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-accent sm:px-3"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span className="hidden md:inline">Messages</span>
+              {dmUnread > 0 && (
+                <span
+                  data-testid="dm-unread-badge"
+                  className="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold text-white"
+                >
+                  {dmUnread}
+                </span>
+              )}
+            </Link>
+            {/* Hidden while payments are disabled (free app) — see src/lib/plans.ts */}
+            {PAYMENTS_ENABLED && (
+              <Link
+                href="/billing"
+                className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-accent sm:px-3"
+                data-testid="billing-link"
+              >
+                <CreditCard className="h-4 w-4 shrink-0" />
+                <span className="hidden lg:inline">Billing</span>
+              </Link>
+            )}
             <Link
               href="/notifications"
               className="relative flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-accent sm:px-3"

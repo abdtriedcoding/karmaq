@@ -6,6 +6,10 @@ const PASSWORD = "Password123!";
 export const GROUP_CODE = "WATSON26";
 
 async function main() {
+  await prisma.comment.deleteMany();
+  await prisma.message.deleteMany();
+  await prisma.aiSummary.deleteMany();
+  await prisma.payment.deleteMany();
   await prisma.vote.deleteMany();
   await prisma.notification.deleteMany();
   await prisma.report.deleteMany();
@@ -20,7 +24,11 @@ async function main() {
   const passwordHash = await bcrypt.hash(PASSWORD, 10);
 
   const admin = await prisma.user.create({
-    data: { name: "Asha Admin", email: "admin@karmaq.test", passwordHash, batchTag: "Faculty" },
+    data: {
+      name: "Asha Admin", email: "admin@karmaq.test", passwordHash, batchTag: "Faculty",
+      // Founder/demo account on Pro so group-limit tests use fresh free accounts.
+      plan: "pro", subscriptionStatus: "active",
+    },
   });
   const member = await prisma.user.create({
     data: { name: "Rahul Member", email: "member@karmaq.test", passwordHash, batchTag: "Batch 2026, CSE" },
@@ -88,6 +96,23 @@ async function main() {
       targetId: a1.id,
       value: 1,
       answerId: a1.id,
+    },
+  });
+
+  await prisma.group.create({
+    data: {
+      name: "Open Study Circle",
+      icon: "🚀",
+      description: "A public demo cohort anyone signed in can discover and join.",
+      inviteCode: "OPEN26",
+      visibility: "public",
+      createdById: admin.id,
+      memberships: {
+        create: [
+          { userId: admin.id, role: "admin" },
+          { userId: member.id, role: "member" },
+        ],
+      },
     },
   });
 

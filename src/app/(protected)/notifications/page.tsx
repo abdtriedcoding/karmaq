@@ -15,6 +15,8 @@ const TYPE_LABELS: Record<string, string> = {
   answer: "answered your question",
   accepted: "accepted your answer",
   upvote: "upvoted your post",
+  comment: "commented on your post",
+  message: "sent you a message",
 };
 
 export default async function NotificationsPage() {
@@ -74,13 +76,23 @@ export default async function NotificationsPage() {
                   <p className="text-xs text-muted-foreground">{timeAgo(n.createdAt)}</p>
                 </div>
                 {!n.isRead && <Badge>New</Badge>}
-                {n.questionId && n.groupId && (
+                {n.type === "message" ? (
                   <Link
-                    href={`/groups/${n.groupId}/questions/${n.questionId}`}
+                    href={`/messages/${n.actorId}`}
                     className="text-sm font-medium text-primary hover:underline"
                   >
                     View
                   </Link>
+                ) : (
+                  n.questionId &&
+                  n.groupId && (
+                    <Link
+                      href={`/groups/${n.groupId}/questions/${n.questionId}`}
+                      className="text-sm font-medium text-primary hover:underline"
+                    >
+                      View
+                    </Link>
+                  )
                 )}
                 {!n.isRead && (
                   <form action={markNotificationReadAction.bind(null, n.id)}>

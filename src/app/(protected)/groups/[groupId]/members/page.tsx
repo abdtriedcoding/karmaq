@@ -78,6 +78,13 @@ export default async function MembersPage({
                 <p className="text-lg leading-none font-bold" data-testid="member-karma">{Math.max(0, m.karma)}</p>
                 <p className="text-[11px] tracking-wide text-muted-foreground uppercase">karma</p>
               </div>
+              {m.userId !== user.id && (
+                <Link href={`/messages/${m.userId}`}>
+                  <Button type="submit" variant="outline" size="sm" data-testid="message-member-btn">
+                    Message
+                  </Button>
+                </Link>
+              )}
               {isAdmin && m.role === "member" && m.userId !== user.id && (
                 <form action={removeMemberAction.bind(null, groupId)}>
                   <input type="hidden" name="memberUserId" value={m.userId} />

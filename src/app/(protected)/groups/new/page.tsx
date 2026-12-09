@@ -21,11 +21,16 @@ export default async function NewGroupPage({
       </CardHeader>
       <CardContent>
         <form action={createGroupAction} className="flex flex-col gap-4">
-          {error && (
+          {error === "limit" ? (
+            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" data-testid="group-limit-error">
+              Free accounts can create up to 3 groups.{" "}
+              <a href="/billing" className="font-medium underline">Upgrade to Pro</a> for unlimited groups.
+            </p>
+          ) : error ? (
             <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
               Please check the form — group name needs at least 3 characters.
             </p>
-          )}
+          ) : null}
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="name">Group name</Label>
             <Input id="name" name="name" required data-testid="group-name" placeholder="Watson Cohort" />
@@ -46,6 +51,18 @@ export default async function NewGroupPage({
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="description">Description <span className="text-muted-foreground">(optional)</span></Label>
             <Textarea id="description" name="description" data-testid="group-description" placeholder="What is this group for?" rows={3} />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="visibility">Visibility</Label>
+            <select
+              id="visibility"
+              name="visibility"
+              data-testid="group-visibility"
+              className="h-10 rounded-lg border bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value="private">Private — invite only</option>
+              <option value="public">Public — anyone signed in can discover &amp; join</option>
+            </select>
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="rules">Group rules <span className="text-muted-foreground">(optional)</span></Label>

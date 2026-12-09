@@ -7,6 +7,9 @@ export type CurrentUser = {
   name: string;
   email: string;
   batchTag?: string | null;
+  plan?: string | null;
+  subscriptionStatus?: string | null;
+  currentPeriodEnd?: Date | null;
 };
 
 export async function getCurrentUser(): Promise<CurrentUser | null> {
@@ -16,7 +19,10 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   // read fresh profile fields instead of trusting possibly-stale token claims.
   const dbUser = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { id: true, name: true, email: true, batchTag: true },
+    select: {
+      id: true, name: true, email: true, batchTag: true,
+      plan: true, subscriptionStatus: true, currentPeriodEnd: true,
+    },
   });
   if (!dbUser) return null;
   return dbUser;

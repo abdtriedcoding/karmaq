@@ -13,6 +13,7 @@ export const createGroupSchema = z.object({
   description: optionalText(300),
   icon: z.string().trim().max(8).optional().transform((v) => v || "💬"),
   rules: optionalText(1000),
+  visibility: z.enum(["private", "public"]).optional().default("private"),
 });
 
 export const askQuestionSchema = z.object({
@@ -23,6 +24,14 @@ export const askQuestionSchema = z.object({
 
 export const answerSchema = z.object({
   body: z.string().trim().min(1, "Write an answer").max(3000),
+});
+
+export const commentSchema = z.object({
+  body: z.string().trim().min(1, "Write a comment").max(1000),
+});
+
+export const messageSchema = z.object({
+  body: z.string().trim().min(1, "Write a message").max(2000),
 });
 
 export const profileSchema = z.object({
